@@ -32,7 +32,15 @@ main{padding:24px 0 80px;min-width:0}
 .chno{flex:none;background:var(--pri2);color:var(--pri);font-weight:800;border-radius:10px;padding:2px 10px;font-size:14px;margin-top:3px}
 .chapter h4{margin:0;font-size:20px;line-height:1.4}
 .watch{display:inline-block;margin:12px 0 4px;background:#ff0000;color:#fff;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:700}
-.yt{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin:6px 0 10px}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.tlist{columns:2;padding-left:0;list-style:none;margin:10px 0 0}.tlist li{break-inside:avoid;margin:3px 0}.tlist code{color:var(--muted);margin-right:6px}@media(max-width:900px){.tlist{columns:1}}.watch:hover{text-decoration:none;opacity:.9}
+.yt-slot{aspect-ratio:16/9;margin:6px 0 10px}
+.yt{position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:#000;margin:0}
+.yt iframe,#player{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt.float{position:fixed;right:20px;bottom:20px;width:min(440px,calc(100vw - 40px));height:auto;aspect-ratio:16/9;z-index:50;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.yt-close{display:none;position:absolute;top:6px;right:6px;z-index:2;border:0;border-radius:99px;width:28px;height:28px;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:14px}
+.yt.float .yt-close{display:block}
+.seek.playing{outline:2px solid var(--pri);outline-offset:2px}
+.watch{cursor:pointer}
+.tlist{columns:2;padding-left:0;list-style:none;margin:10px 0 0}.tlist li{break-inside:avoid;margin:3px 0}.tlist code{color:var(--muted);margin-right:6px}@media(max-width:900px){.tlist{columns:1}}.watch:hover{text-decoration:none;opacity:.9}
 .shot{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#eef1f7;border-radius:12px;border:1px solid var(--line);margin:12px 0 4px;display:block}
 .summary{padding-left:20px;margin:12px 0}.summary li{margin:4px 0}
 .terms{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -68,31 +76,31 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="wrap">
 <nav class="toc" id="toc"><div class="toc-day"><a class="toc-d" href="#top">목차</a><ol><li><a href="#c1">1. 시작 전 대기와 인사</a></li><li><a href="#c2">2. Herdr로 보는 멀티 에이전트 협업</a></li><li><a href="#c3">3. AI 평가위원으로 사업계획서 고도화</a></li><li><a href="#c4">4. Aside 브라우저 설치와 가입</a></li><li><a href="#c5">5. Aside 활용 사례와 주의점</a></li><li><a href="#c6">6. Aside 화면·요금제·메신저 연결</a></li><li><a href="#c7">7. ChatGPT·Claude 구독 연결과 MCP</a></li><li><a href="#c8">8. Ask Aside와 모델·추론 레벨 선택</a></li><li><a href="#c9">9. Google Flow 쇼츠 자동 제작</a></li><li><a href="#c10">10. 유튜브 업로드·메타데이터·챕터</a></li><li><a href="#c11">11. 루틴 등록·편집과 에이전트 모드</a></li><li><a href="#c12">12. 유튜브 채널 지식화와 지식 베이스</a></li><li><a href="#c13">13. 루틴 관리와 채널 알고리즘 작업</a></li><li><a href="#c14">14. 블로그 자동화와 AEO·GEO 전략</a></li><li><a href="#c15">15. Node.js 설치 확인 (node -v)</a></li><li><a href="#c16">16. 멀티 에이전트 활용법과 다음 주 예고</a></li><li><a href="#glossary">용어집</a></li><li><a href="#quiz">복습 퀴즈</a></li><li><a href="#todo">과제</a></li></ol></div></nav>
 <main>
-<div class="card note">이 가이드는 코칭 녹화의 자동 자막을 바탕으로 정리했습니다. 각 챕터의 <b>▶ 영상으로 보기</b>를 누르면 해당 장면부터 재생됩니다. 도구·모델 이름 중 <b>(확인 필요)</b> 표시는 자막 인식이 불분명했던 부분이니 영상에서 한 번 더 확인해 주세요.</div>
-<div class="card"><h3>📺 강의 영상</h3><div class="yt"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/TcCH5NO8F7Y" title="강의 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p class="muted small">2026년 12월 6일 · 2:27:39 · <a href="https://youtu.be/TcCH5NO8F7Y" target="_blank" rel="noopener">유튜브에서 보기</a></p><ol class="tlist"><li><a href="https://youtu.be/TcCH5NO8F7Y?t=0" target="_blank" rel="noopener"><code>0:00</code> 시작 전 대기와 인사</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=426" target="_blank" rel="noopener"><code>7:06</code> Herdr로 보는 멀티 에이전트 협업</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=816" target="_blank" rel="noopener"><code>13:36</code> AI 평가위원으로 사업계획서 고도화</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=1263" target="_blank" rel="noopener"><code>21:03</code> Aside 브라우저 설치와 가입</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=1823" target="_blank" rel="noopener"><code>30:23</code> Aside 활용 사례와 주의점</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=2314" target="_blank" rel="noopener"><code>38:34</code> Aside 화면·요금제·메신저 연결</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=2735" target="_blank" rel="noopener"><code>45:35</code> ChatGPT·Claude 구독 연결과 MCP</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=3924" target="_blank" rel="noopener"><code>1:05:24</code> Ask Aside와 모델·추론 레벨 선택</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=4123" target="_blank" rel="noopener"><code>1:08:43</code> Google Flow 쇼츠 자동 제작</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=4620" target="_blank" rel="noopener"><code>1:17:00</code> 유튜브 업로드·메타데이터·챕터</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=5223" target="_blank" rel="noopener"><code>1:27:03</code> 루틴 등록·편집과 에이전트 모드</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=5755" target="_blank" rel="noopener"><code>1:35:55</code> 유튜브 채널 지식화와 지식 베이스</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=6438" target="_blank" rel="noopener"><code>1:47:18</code> 루틴 관리와 채널 알고리즘 작업</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=7319" target="_blank" rel="noopener"><code>2:01:59</code> 블로그 자동화와 AEO·GEO 전략</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=7872" target="_blank" rel="noopener"><code>2:11:12</code> Node.js 설치 확인 (node -v)</a></li><li><a href="https://youtu.be/TcCH5NO8F7Y?t=8221" target="_blank" rel="noopener"><code>2:17:01</code> 멀티 에이전트 활용법과 다음 주 예고</a></li></ol></div>
+<div class="card note">이 가이드는 코칭 녹화의 자동 자막을 바탕으로 정리했습니다. 목차의 시간이나 각 챕터의 <b>▶ 여기서 재생</b>을 누르면 이 페이지 안에서 해당 장면부터 재생됩니다. 아래로 읽어 내려가면 영상이 오른쪽 아래 작은 화면으로 따라옵니다. 도구·모델 이름 중 <b>(확인 필요)</b> 표시는 자막 인식이 불분명했던 부분이니 영상에서 한 번 더 확인해 주세요.</div>
+<div class="card"><h3>📺 강의 영상</h3><div class="yt-slot" id="ytslot"><div class="yt" id="ytwrap"><div id="player" data-vid="TcCH5NO8F7Y"></div><button class="yt-close" id="ytclose" title="작은 화면 닫기">✕</button></div></div><p class="muted small">2026년 12월 6일 · 2:27:39 · <a href="https://youtu.be/TcCH5NO8F7Y" target="_blank" rel="noopener">유튜브에서 보기</a></p><ol class="tlist"><li><a class="seek" data-t="0" href="https://youtu.be/TcCH5NO8F7Y?t=0"><code>0:00</code> 시작 전 대기와 인사</a></li><li><a class="seek" data-t="426" href="https://youtu.be/TcCH5NO8F7Y?t=426"><code>7:06</code> Herdr로 보는 멀티 에이전트 협업</a></li><li><a class="seek" data-t="816" href="https://youtu.be/TcCH5NO8F7Y?t=816"><code>13:36</code> AI 평가위원으로 사업계획서 고도화</a></li><li><a class="seek" data-t="1263" href="https://youtu.be/TcCH5NO8F7Y?t=1263"><code>21:03</code> Aside 브라우저 설치와 가입</a></li><li><a class="seek" data-t="1823" href="https://youtu.be/TcCH5NO8F7Y?t=1823"><code>30:23</code> Aside 활용 사례와 주의점</a></li><li><a class="seek" data-t="2314" href="https://youtu.be/TcCH5NO8F7Y?t=2314"><code>38:34</code> Aside 화면·요금제·메신저 연결</a></li><li><a class="seek" data-t="2735" href="https://youtu.be/TcCH5NO8F7Y?t=2735"><code>45:35</code> ChatGPT·Claude 구독 연결과 MCP</a></li><li><a class="seek" data-t="3924" href="https://youtu.be/TcCH5NO8F7Y?t=3924"><code>1:05:24</code> Ask Aside와 모델·추론 레벨 선택</a></li><li><a class="seek" data-t="4123" href="https://youtu.be/TcCH5NO8F7Y?t=4123"><code>1:08:43</code> Google Flow 쇼츠 자동 제작</a></li><li><a class="seek" data-t="4620" href="https://youtu.be/TcCH5NO8F7Y?t=4620"><code>1:17:00</code> 유튜브 업로드·메타데이터·챕터</a></li><li><a class="seek" data-t="5223" href="https://youtu.be/TcCH5NO8F7Y?t=5223"><code>1:27:03</code> 루틴 등록·편집과 에이전트 모드</a></li><li><a class="seek" data-t="5755" href="https://youtu.be/TcCH5NO8F7Y?t=5755"><code>1:35:55</code> 유튜브 채널 지식화와 지식 베이스</a></li><li><a class="seek" data-t="6438" href="https://youtu.be/TcCH5NO8F7Y?t=6438"><code>1:47:18</code> 루틴 관리와 채널 알고리즘 작업</a></li><li><a class="seek" data-t="7319" href="https://youtu.be/TcCH5NO8F7Y?t=7319"><code>2:01:59</code> 블로그 자동화와 AEO·GEO 전략</a></li><li><a class="seek" data-t="7872" href="https://youtu.be/TcCH5NO8F7Y?t=7872"><code>2:11:12</code> Node.js 설치 확인 (node -v)</a></li><li><a class="seek" data-t="8221" href="https://youtu.be/TcCH5NO8F7Y?t=8221"><code>2:17:01</code> 멀티 에이전트 활용법과 다음 주 예고</a></li></ol></div>
 <div class="card"><h3>🎯 학습 목표</h3><ul><li>Aside 브라우저를 공식 경로로 설치하고, ChatGPT·Claude 구독을 프로바이더로 연결할 수 있다.</li><li>Ask Aside 에이전트 창에서 모델과 추론 레벨(기본 미디엄)을 골라 웹 작업을 맡길 수 있다.</li><li>분량과 크레딧 예산을 지정해 Google Flow 쇼츠 제작부터 YouTube 업로드·메타데이터 설정까지 자동화할 수 있다.</li><li>반복 작업을 루틴으로 등록·편집하고, 무료 플랜의 루틴 3개 제한과 프로필별 운영 방식을 이해한다.</li><li>YouTube 자료 지식화·채널 알고리즘 작업·블로그(AEO·GEO) 운영에 Aside를 적용하고, 다음 주 멀티 에이전트 실습을 위해 Node.js 설치를 확인할 수 있다.</li></ul></div>
 <h3 class="sec-title">챕터별 학습 가이드</h3>
 <article class="chapter card" id="c1"><div class="ch-head"><span class="chno">1</span><h4>시작 전 대기와 인사</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=0" target="_blank" rel="noopener">▶ 영상으로 보기 · 0:00</a>
+<a class="watch seek" data-t="0" href="https://youtu.be/TcCH5NO8F7Y?t=0">▶ 여기서 재생 · 0:00</a>
 <ul class="summary"><li>녹화 시작 후 약 3분은 무음 대기 구간이고, 3:01부터 접속·음향 확인과 인사가 이어집니다.</li><li>강사가 지난 수업 이후 배운 내용을 실제 업무에 어떻게 활용했는지 묻고, 수강생이 주로 쓰는 AI 도구를 함께 점검합니다.</li><li>수강생은 Antigravity, Claude·ChatGPT 데스크톱 앱, 지난번에 배운 Claude 확장 프로그램을 쓰고 있다고 답합니다.</li><li>오늘 수업은 Aside 브라우저 활용을 중심으로 진행한다는 방향이 잡힙니다.</li></ul>
 <div class="terms"><span class="term"><b>Antigravity</b> · Google의 AI 에이전트 개발 도구. 여러 모델을 함께 쓸 수 있어 좋다는 수강생 소감</span><span class="term"><b>Claude 확장 프로그램(Claude for Chrome)</b> · 지난 수업에서 배운 브라우저 확장</span></div>
 <div class="quotes"><blockquote>“그동안 배운 게 업무에 좀 활용이 되셨나 모르겠네요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c2"><div class="ch-head"><span class="chno">2</span><h4>Herdr로 보는 멀티 에이전트 협업</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=426" target="_blank" rel="noopener">▶ 영상으로 보기 · 7:06</a>
+<a class="watch seek" data-t="426" href="https://youtu.be/TcCH5NO8F7Y?t=426">▶ 여기서 재생 · 7:06</a>
 <ul class="summary"><li>최근 가장 임팩트 있는 도구로 Aside 브라우저를 소개하고, 오늘은 Aside로 몸을 푼 뒤 다음 시간에 멀티 에이전트를 다루겠다고 안내합니다.</li><li>경영지도사·컨설턴트 교육 사례: 사업계획서·진단서·보고서 작성이 많고, 내년에는 AI 관련 정부 지원 사업이 크게 늘 전망이라고 설명합니다.</li><li>터미널 도구 Herdr 화면(4분할)을 보여 주며, 사람이 창마다 나눠 쓰던 방식 대신 메인 에이전트 하나가 나머지 에이전트를 불러 쓰는 구조를 소개합니다.</li><li>나를 가장 잘 아는(기억이 많은) 에이전트를 팀장으로 두면, 팀장이 Claude·Codex·Gemini 등에 일을 나눠 맡기고 결과를 취합합니다.</li><li>교수자·학생·기업 경영주처럼 서로 다른 관점을 각 에이전트에 맡겨 한쪽으로 치우치지 않게 검토·피드백할 수 있습니다.</li></ul>
 <div class="terms"><span class="term"><b>Herdr</b> · 여러 AI 에이전트를 한 터미널에서 분할·관리하는 멀티 에이전트용 터미널 도구</span><span class="term"><b>멀티 에이전트</b> · 여러 AI 에이전트가 역할을 나눠 협업하는 방식</span><span class="term"><b>팀장 에이전트</b> · 사용자와 대화하며 다른 에이전트에게 업무를 배분·취합하는 메인 에이전트</span><span class="term"><b>Claude Code / Codex / Gemini</b> · 팀원으로 불러 쓰는 에이전트들</span></div>
 <div class="quotes"><blockquote>“내가 얘한테만 업무를 딱 주면, 얘가 팀장이 돼서 팀원을 꾸리고 각각 일을 배정한 다음 결과를 받아서 취합하는 식으로, 실제 팀으로 일하는 걸 구현할 수 있어요.”</blockquote><blockquote>“에이전트는 어떻게 보면 AI 직원이에요. AI를 쓰면 쓸수록 사람들이 AI를 자기 직원처럼 쓰게 될 거예요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c3"><div class="ch-head"><span class="chno">3</span><h4>AI 평가위원으로 사업계획서 고도화</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=816" target="_blank" rel="noopener">▶ 영상으로 보기 · 13:36</a>
+<a class="watch seek" data-t="816" href="https://youtu.be/TcCH5NO8F7Y?t=816">▶ 여기서 재생 · 13:36</a>
 <img class="shot" loading="lazy" width="1280" height="800" src="img/c3.jpg" alt="AI 평가위원으로 사업계획서 고도화 화면">
 <ul class="summary"><li>사업계획서는 심사를 받으므로, 초안을 만든 뒤 평가위원 1·2·3번 역할(기관·학계·산업계 등)을 각기 다른 에이전트에게 맡겨 평가·피드백을 받습니다.</li><li>피드백을 반영해 보완하고 다시 평가받는 과정을, 예상 점수가 기준(예: 80점) 이상이 될 때까지 반복합니다.</li><li>단일 에이전트가 여러 페르소나를 연기하면 &#x27;팔이 안으로 굽는&#x27; 한계가 있어, 서로 다른 에이전트가 모의 평가를 할 때 품질이 더 올라갑니다.</li><li>한 에이전트를 레드팀으로 지정해 작은 꼬투리까지 비판하게 하면 예상 가능한 지적을 미리 대비할 수 있습니다.</li><li>Herdr에는 터미널용(TUI)과 앱 방식이 있고, 앱은 24시간 켜 둔 집 컴퓨터의 Herdr와 연결해 밖에서도 일을 맡길 수 있습니다(토큰·크레딧 소모는 큼).</li><li>진행 순서: 오늘은 Aside를 먼저 익히고, 터미널 초기 설정은 이후에 하기로 합니다.</li></ul>
 <div class="terms"><span class="term"><b>평가위원 페르소나</b> · 심사위원 역할을 에이전트에게 부여해 모의 평가하는 방식</span><span class="term"><b>반복 평가 루프</b> · 평가→보완→재평가를 목표 점수 이상이 될 때까지 반복</span><span class="term"><b>레드팀</b> · 일부러 비판적으로 허점을 찾는 역할</span><span class="term"><b>TUI</b> · 터미널 사용자 인터페이스. 도스 창 비슷한 화면에서 쓰는 방식</span></div>
 <div class="quotes"><blockquote>“단일 에이전트가 여러 페르소나로 역할을 맡아서 하는 데는 한계가 있어요. 팔이 안으로 굽는 거잖아요.”</blockquote><blockquote>“서로 다른 에이전트들이 각각의 역할을 맡아서 모의 평가를 해 주면 품질을 굉장히 올릴 수가 있어요.”</blockquote><blockquote>“터미널 모드도 한번 익숙해지면 개발자가 아니더라도 되게 편하게 쓸 수가 있어요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c4"><div class="ch-head"><span class="chno">4</span><h4>Aside 브라우저 설치와 가입</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=1263" target="_blank" rel="noopener">▶ 영상으로 보기 · 21:03</a>
+<a class="watch seek" data-t="1263" href="https://youtu.be/TcCH5NO8F7Y?t=1263">▶ 여기서 재생 · 21:03</a>
 <img class="shot" loading="lazy" width="1280" height="800" src="img/c4.jpg" alt="Aside 브라우저 설치와 가입 화면">
 <ul class="summary"><li>구글에서 Aside를 검색해 공식 아이콘과 공식 사이트 주소를 반드시 확인한 뒤 내 OS(Windows/Mac)에 맞는 설치 파일을 받습니다.</li><li>광고로 노출되는 가짜(짝퉁) 사이트에서 연간 구독을 결제했다가 해지하지 못하는 피해가 있으니 주의하라고 당부합니다.</li><li>Windows와 Mac 모두에 설치할 수 있으며, 설치 후 Google 계정으로 가입합니다. Chrome이 아니므로 처음에는 Google 계정 비밀번호를 직접 입력해야 합니다.</li><li>Chrome에서 비밀번호·설정 등을 가져오면 기존 환경을 그대로 쓸 수 있어 편하지만 시간이 꽤 걸리며, 가져오는 동안 Chrome은 닫아야 합니다.</li></ul>
 <div class="terms"><span class="term"><b>Aside 브라우저</b> · AI 에이전트가 내장된 브라우저</span><span class="term"><b>브라우저 데이터 가져오기</b> · Chrome의 비밀번호·설정 등을 Aside로 옮기는 초기 설정 단계</span></div>
@@ -105,7 +113,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“아이콘을 꼭 확인해 주셔야 되고, 공식 주소로 꼭 확인해 주셔야 돼요.”</blockquote><blockquote>“처음에 시간이 좀 걸리지만, 가져와 주면 크롬에서 쓰던 비번이라든지 이런 세팅을 그대로 쓰니까 편하기는 해요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c5"><div class="ch-head"><span class="chno">5</span><h4>Aside 활용 사례와 주의점</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=1823" target="_blank" rel="noopener">▶ 영상으로 보기 · 30:23</a>
+<a class="watch seek" data-t="1823" href="https://youtu.be/TcCH5NO8F7Y?t=1823">▶ 여기서 재생 · 30:23</a>
 <ul class="summary"><li>Aside는 &#x27;에이전트&#x27;라고 생각하면 됩니다. 브라우저에서 열어서 할 수 있는 일은 모두 맡길 수 있습니다.</li><li>강사 사례: 홈택스에 로그인만 해 두고 종합소득세 신고를 맡기고, 카드사 사이트 자료 수집·정리까지 시켜 신고 자료를 만들었습니다.</li><li>정부·기관 사이트 보고서 제출 같은 반복 업무, Zoom 녹화 다운로드→쉬는 구간 컷→편집→유튜브 업로드 같은 영상 후처리도 맡길 수 있고, 절차가 정해진 일은 스킬·루틴으로 저장해 반복할 수 있습니다.</li><li>Claude for Chrome보다 브라우저에 AI가 내장된 만큼 더 밀착해서 쓸 수 있고, 쓰고 있는 ChatGPT·Claude 구독도 연동할 수 있습니다.</li><li>주의: 파일 삭제처럼 되돌리기 어려운 작업은 직접 하는 것이 좋습니다. 지울 파일 목록만 만들게 한 뒤 확인하고 삭제하고, 처음 맡길 때는 옆에서 지켜봅니다.</li></ul>
 <div class="terms"><span class="term"><b>Google Flow</b> · Google의 AI 영상 제작 도구. Aside에서 열어 에이전트에게 작업시킬 수 있음</span><span class="term"><b>Claude for Chrome</b> · Chrome 확장 형태의 Claude 브라우저 에이전트</span><span class="term"><b>스킬</b> · 정해진 작업 절차를 저장해 재사용하는 기능</span><span class="term"><b>루틴</b> · 정해진 시각·주기에 자동 실행되는 작업</span></div>
 <div class="steps"><h5>🛠 따라하기</h5><ol>
@@ -116,7 +124,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“Aside를 그냥 에이전트라고 생각하시고, 브라우저에서 열어서 할 수 있는 모든 걸 다 얘를 시켜서 할 수 있다고 생각하시면 돼요.”</blockquote><blockquote>“절차가 정해져 있는 일들은 한 번 시켜 놓으면 스킬로도 저장하고 루틴으로 저장해서 반복시킬 수도 있어요.”</blockquote><blockquote>“다운받은 파일만 리스트업해 놓으라고 하고, 나중에 확인하고서 지운다든지 그런 주의만 해 주시면 사고 칠 일은 없어요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c6"><div class="ch-head"><span class="chno">6</span><h4>Aside 화면·요금제·메신저 연결</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=2314" target="_blank" rel="noopener">▶ 영상으로 보기 · 38:34</a>
+<a class="watch seek" data-t="2314" href="https://youtu.be/TcCH5NO8F7Y?t=2314">▶ 여기서 재생 · 38:34</a>
 <ul class="summary"><li>Mac과 Windows 버전의 가장 큰 차이는 프로필 아이콘 위치입니다(Mac 좌측 하단, Windows 좌측 상단). 이 아이콘에서 설정 메뉴로 들어갑니다.</li><li>Aside는 무료로 쓸 수 있고, 유료 플랜과의 가장 큰 차이는 루틴입니다. 무료는 루틴을 동시에 3개까지만 켜 둘 수 있고, 유료는 제한 없이 켜 둘 수 있습니다.</li><li>루틴 예: 매일 아침 8시 30분에 Flow로 쇼츠를 만들어 유튜브에 올리기.</li><li>설정에서 Slack·Telegram·Discord를 연결하면(무료 가능) 밖에서도 집 PC의 Aside에 일을 시킬 수 있어, 강사는 Hermes·OpenClaw 같은 개인 에이전트 도구의 필요성이 줄었다고 봅니다.</li><li>Grok 봇 등 외부 AI 봇 연결도 소개합니다. 강사 경험상 Grok 봇이 빠르고 업무별 봇을 여러 개 만들 수 있다고 평가합니다.</li></ul>
 <div class="terms"><span class="term"><b>프로필 아이콘</b> · Mac은 좌측 하단, Windows는 좌측 상단. 설정 메뉴 진입점</span><span class="term"><b>루틴(무료 3개)</b> · 무료 플랜은 활성 루틴 3개까지</span><span class="term"><b>Slack·Telegram·Discord 연결</b> · 메신저로 원격에서 Aside에 작업 지시</span><span class="term"><b>Hermes / OpenClaw</b> · 루틴 자동화 등에 쓰이던 오픈소스 개인 에이전트 도구</span><span class="term"><b>Grok 봇</b> · xAI Grok 구독자용 봇. 업무별 봇 생성 가능</span><span class="term"><b>Muse(확인 필요)</b> · Meta가 공개한 AI 서비스로 소개됨. 한국어 미지원이라고 언급</span></div>
 <div class="steps"><h5>🛠 따라하기</h5><ol>
@@ -126,7 +134,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“무료 버전에서는 루틴을 세 개까지밖에 못 켜 놔요. 유료 가입하면 무한대로 켜 놓을 수가 있고요.”</blockquote><blockquote>“집에 있는 PC에 Aside를 세팅해 놓으면 밖에서 슬랙이나 텔레그램, 디스코드로 집 컴퓨터의 Aside에 일을 시킬 수 있어요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c7"><div class="ch-head"><span class="chno">7</span><h4>ChatGPT·Claude 구독 연결과 MCP</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=2735" target="_blank" rel="noopener">▶ 영상으로 보기 · 45:35</a>
+<a class="watch seek" data-t="2735" href="https://youtu.be/TcCH5NO8F7Y?t=2735">▶ 여기서 재생 · 45:35</a>
 <ul class="summary"><li>온보딩의 &#x27;AI 구독 연결&#x27;에서 무료로 시작한 뒤, 에이전트가 브라우징하도록 설정에서 ChatGPT를 먼저 선택하고 설치를 누릅니다.</li><li>이때 MCP 서버가 설치되는데, 이는 반대 방향 연결입니다. ChatGPT·Codex·Claude Code가 작업 중 Aside 브라우저를 불러 로그인·방문·데이터 수집을 시킬 수 있습니다.</li><li>Mac은 사이드바 아래의 점을 눌러 Google 계정(프로필) 사이를 한 브라우저 안에서 전환할 수 있습니다.</li><li>설정 → 에이전트 → 모델 → 프로바이더: 가입 시 기본 연결된 Aside Free는 무료 크레딧을 제공하며, ChatGPT·Claude 구독이 있으면 &#x27;추가&#x27;로 연결합니다.</li><li>ChatGPT는 웹 브라우저의 ChatGPT 설정 → 보안에서 Codex 기기 코드 로그인을 활성화해야 연결되며, 화면에 나온 9자리 코드를 입력합니다. Claude도 인증 후 코드를 붙여 넣어 연결합니다.</li><li>Aside는 앱이므로 설치한 컴퓨터마다 따로 연결해야 합니다. 연결을 마치면 Aside 제공 모델 포함 3가지를 쓸 수 있습니다.</li></ul>
 <div class="terms"><span class="term"><b>MCP 서버</b> · Codex·Claude Code·ChatGPT 등이 외부 도구(여기서는 Aside 브라우저)를 불러 쓰게 하는 연결</span><span class="term"><b>프로바이더</b> · Aside 에이전트가 사용할 모델 공급원(Aside Free, ChatGPT, Claude 등)</span><span class="term"><b>Aside Free 크레딧</b> · 가입 시 제공되는 무료 크레딧(정확한 양 확인 필요)</span><span class="term"><b>기기 코드 로그인</b> · ChatGPT 보안 설정에서 활성화 후 9자리 코드로 Codex 접근을 허용하는 방식</span><span class="term"><b>Google 프로필 점 전환</b> · 한 Aside 창에서 여러 Google 계정을 오가는 기능</span></div>
 <div class="steps"><h5>🛠 따라하기</h5><ol>
@@ -140,7 +148,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“Aside 안에서 ChatGPT를 쓰는 건 ChatGPT를 두뇌로 쓰는 거고, 반대로 ChatGPT 앱에서 Aside 브라우저를 불러 쓸 수도 있어요.”</blockquote><blockquote>“이게 Aside 브라우저 앱이기 때문에 한 군데 설치했다고 다 동기화되진 않아요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c8"><div class="ch-head"><span class="chno">8</span><h4>Ask Aside와 모델·추론 레벨 선택</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=3924" target="_blank" rel="noopener">▶ 영상으로 보기 · 1:05:24</a>
+<a class="watch seek" data-t="3924" href="https://youtu.be/TcCH5NO8F7Y?t=3924">▶ 여기서 재생 · 1:05:24</a>
 <img class="shot" loading="lazy" width="1280" height="800" src="img/c8.jpg" alt="Ask Aside와 모델·추론 레벨 선택 화면">
 <ul class="summary"><li>플러스(+)로 새 탭을 열면 검색과 Ask 두 가지 입력 방식이 있습니다. Mac과 Windows의 탭 배치는 조금 다릅니다.</li><li>&#x27;구글 플로우&#x27;를 검색해 Flow 사이트에 들어간 뒤, 우측 상단 &#x27;Ask Aside&#x27;를 누르면 오른쪽에 에이전트 창이 열립니다.</li><li>에이전트 창 하단에서 모델을 고르고, 별도로 추론 강도를 선택합니다.</li><li>강사의 원칙: 모든 모델의 기본 추론 레벨은 미디엄. 평소엔 Claude Opus 미디엄, 부족할 때만 High·Extra High·Max로 올립니다. 코딩도 대부분 미디엄으로 충분합니다.</li></ul>
 <div class="terms"><span class="term"><b>Ask Aside</b> · 현재 페이지 옆에 에이전트 채팅 창을 여는 버튼</span><span class="term"><b>추론 레벨(reasoning effort)</b> · 모델이 생각하는 강도. Medium/High/Extra High/Max 등</span><span class="term"><b>Claude Opus</b> · 강사가 기본으로 권한 Claude 상위 모델(버전 확인 필요)</span></div>
@@ -152,7 +160,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“기본적인 방침은 모든 모델의 디폴트 추론 레벨은 미디엄으로 쓴다, 이렇게 고정하시면 좋아요.”</blockquote><blockquote>“코딩도 그냥 오퍼스 미디엄에서 웬만한 건 다 돼요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c9"><div class="ch-head"><span class="chno">9</span><h4>Google Flow 쇼츠 자동 제작</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=4123" target="_blank" rel="noopener">▶ 영상으로 보기 · 1:08:43</a>
+<a class="watch seek" data-t="4123" href="https://youtu.be/TcCH5NO8F7Y?t=4123">▶ 여기서 재생 · 1:08:43</a>
 <img class="shot" loading="lazy" width="1280" height="800" src="img/c9.jpg" alt="Google Flow 쇼츠 자동 제작 화면">
 <ul class="summary"><li>Flow 사용법을 따로 배울 필요 없이, 에이전트 창에 만들고 싶은 영상을 말로 설명하면 됩니다.</li><li>분량(30초)과 크레딧 예산(50크레딧)만 정해 주면, 에이전트가 어떤 모델로 몇 컷을 만들지 계획을 세우고 Flow를 직접 조작해 생성·합치기·자막 합성까지 진행합니다.</li><li>Flow는 구독 시 월간 크레딧(강사 화면 기준 1,000)과 별도로 무료 사용자도 매일 50크레딧을 줍니다. 매일 50크레딧을 쓰는 루틴을 만들면 월 크레딧은 건드리지 않고 매일 쇼츠 1편을 만들 수 있습니다.</li><li>예산 없이 &#x27;최고로 만들어&#x27;라고 하면 품질은 좋아지지만 크레딧이 모두 소진될 수 있습니다.</li><li>30초 영상을 여러 컷으로 나눠 이어지는 내용으로 구성하는 것도 사람이 하듯 에이전트가 스스로 구상합니다.</li></ul>
 <div class="terms"><span class="term"><b>크레딧 예산</b> · 영상 생성에 쓸 크레딧 상한을 미리 지정</span><span class="term"><b>일일 무료 크레딧</b> · Flow가 매일 지급하는 50크레딧</span><span class="term"><b>Veo(확인 필요)</b> · Flow에서 에이전트가 선택한 영상 생성 모델 계열</span><span class="term"><b>바이럴 쇼츠</b> · 전파성이 높은 짧은 세로 영상</span></div>
@@ -164,7 +172,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“구글 플로우로 영상 만드는 걸 우리가 배워서 쓸 필요가 없어졌어요. 채팅창에다가 내가 만들고 싶은 영상에 대해서 이야기해 주면 돼요.”</blockquote><blockquote>“예산 안 정해 주고 무조건 최고로 만들어, 이러면 영상 품질은 좋아지겠지만 크레딧은 다 날아가겠죠.”</blockquote></div>
 </article>
 <article class="chapter card" id="c10"><div class="ch-head"><span class="chno">10</span><h4>유튜브 업로드·메타데이터·챕터</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=4620" target="_blank" rel="noopener">▶ 영상으로 보기 · 1:17:00</a>
+<a class="watch seek" data-t="4620" href="https://youtu.be/TcCH5NO8F7Y?t=4620">▶ 여기서 재생 · 1:17:00</a>
 <ul class="summary"><li>새 탭(+)에서 YouTube에 들어가 업로드할 채널로 로그인해 둔 뒤 Flow 탭으로 돌아옵니다.</li><li>&#x27;완성되면 내 채널에 올려 줘&#x27;라고 채널명과 재생목록까지 지정하면, 영상이 완성된 뒤 업로드가 대기열로 이어집니다. 공개 범위·AI 사용 여부 같은 선택만 정해 주면 됩니다.</li><li>YouTube Studio에서 채널 브랜딩 업데이트, 이미지 생성(기본 이미지 모델 사용), 태그·설명·챕터 타임라인 등 메타데이터 설정도 맡길 수 있습니다.</li><li>설명란에 타임스탬프 목차를 넣으면 챕터가 자동 생성되고 검색 결과에 함께 노출됩니다. AI 검색(GEO) 시대에는 영상 자체보다 메타데이터가 더 중요해졌습니다.</li></ul>
 <div class="terms"><span class="term"><b>YouTube Studio</b> · 채널 브랜딩·메타데이터를 관리하는 YouTube 관리 화면</span><span class="term"><b>메타데이터</b> · 제목·설명·태그·챕터 등 영상에 붙는 정보</span><span class="term"><b>타임스탬프 챕터</b> · 설명란의 &#x27;시간 + 제목&#x27; 목록으로 자동 생성되는 영상 챕터</span><span class="term"><b>SEO / GEO</b> · 검색엔진 최적화 / 생성형 AI 검색 최적화</span></div>
 <div class="steps"><h5>🛠 따라하기</h5><ol>
@@ -176,7 +184,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“AI 검색할 때 영상은 AI가 별로 읽어갈 게 없잖아요. 그래서 여기 들어가는 메타데이터가 옛날보다 더 중요해졌어요.”</blockquote><blockquote>“이전에 일일이 손으로 하던 작업은 이제는 할 필요가 없다, 이렇게 생각하시면 돼요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c11"><div class="ch-head"><span class="chno">11</span><h4>루틴 등록·편집과 에이전트 모드</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=5223" target="_blank" rel="noopener">▶ 영상으로 보기 · 1:27:03</a>
+<a class="watch seek" data-t="5223" href="https://youtu.be/TcCH5NO8F7Y?t=5223">▶ 여기서 재생 · 1:27:03</a>
 <ul class="summary"><li>작업이 끝난 뒤 &#x27;이 과정을 매일 아침 6시에 반복해&#x27;처럼 시각과 반복 주기를 말하면 루틴으로 자동 등록됩니다.</li><li>새 탭 화면에서 작업과 루틴 목록을 볼 수 있고, 루틴의 ⋯ 메뉴 → 편집에서 제목·프롬프트·사용 모델을 고칠 수 있습니다(예: 일반 뉴스 → 톱뉴스, 추론 High → Medium).</li><li>에이전트가 영어로 답하면 &#x27;항상 한국어로 답변하라&#x27;는 지침을 한 번 주면 됩니다.</li><li>두 작업을 연달아 지시했을 때 하나만 업로드된 사례가 나와, 한 번에 하나씩 지시하는 것이 안전함을 확인했습니다.</li><li>화살표 버튼을 누르면 웹페이지와 에이전트 창 중심 화면을 오가며 넓게 작업할 수 있습니다.</li></ul>
 <div class="terms"><span class="term"><b>루틴 자동 등록</b> · 시각·반복 주기를 지정하면 작업이 루틴으로 저장됨</span><span class="term"><b>루틴 편집</b> · 제목·프롬프트·모델 수정</span><span class="term"><b>에이전트 모드 전환</b> · 화살표 버튼으로 에이전트 창 중심 UI로 전환</span></div>
 <div class="steps"><h5>🛠 따라하기</h5><ol>
@@ -188,7 +196,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“시간을 지정하고, 매일 해라, 일주일에 한 번 해라, 이렇게 반복 주기를 정해 주면 이게 루틴으로 자동 등록이 돼요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c12"><div class="ch-head"><span class="chno">12</span><h4>유튜브 채널 지식화와 지식 베이스</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=5755" target="_blank" rel="noopener">▶ 영상으로 보기 · 1:35:55</a>
+<a class="watch seek" data-t="5755" href="https://youtu.be/TcCH5NO8F7Y?t=5755">▶ 여기서 재생 · 1:35:55</a>
 <img class="shot" loading="lazy" width="1280" height="800" src="img/c12.jpg" alt="유튜브 채널 지식화와 지식 베이스 화면">
 <ul class="summary"><li>강의 소재를 국내외 YouTube에서 찾을 때, 좋은 채널을 발견하면 Aside로 영상을 조사해 지식을 뽑아낼 수 있습니다(예: 글쓰기 전문 채널).</li><li>&#x27;최근 30일 이내 글쓰기 관련 영상을 조사해 지식화해 줘&#x27;라고 하면, Opus가 하위 에이전트에게 롱폼 영상을 병렬로 맡겨 자막·댓글을 읽고 정리합니다.</li><li>여러 기기·여러 도구(Claude Code, Antigravity, Aside, 터미널)에서 작업하므로, 공용 폴더(강사는 Dropbox)에 작업 기록과 지식 베이스를 한곳에 모아야 &#x27;찾는 데 절반&#x27;을 쓰지 않습니다.</li><li>Claude로 만든 웹 결과물은 계정의 아티팩트에 모여 여러 곳에서 작업해도 한곳에서 볼 수 있습니다.</li><li>외국어 영상으로 딕션 연습 웹 교재 만들기, 구글 시트에 참고 채널 목록을 만들어 주말 내내 순서대로 정리시키기 같은 활용도 소개합니다.</li></ul>
 <div class="terms"><span class="term"><b>지식화</b> · 영상·자료 내용을 재사용 가능한 정리 문서로 만드는 작업</span><span class="term"><b>서브 에이전트(하위 에이전트)</b> · 메인 에이전트가 일을 나눠 맡기는 하위 작업자</span><span class="term"><b>지식 베이스</b> · 여러 기기·도구의 작업 결과를 한곳에 모은 공용 저장소</span><span class="term"><b>Claude 아티팩트</b> · Claude가 만든 웹·문서 결과물이 계정에 모이는 공간</span></div>
@@ -201,7 +209,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“작업한 결과물이 한 군데 체계적으로 정리되지 않으면, 만드는 데 절반, 찾는 데 절반 시간을 쏟게 돼요.”</blockquote><blockquote>“요즘에 유튜브 영상을 일일이 다 볼 시간이 없잖아요. 참고해야 될 영상은 계속 쌓여만 가니까 그걸 얘네한테 시키는 거예요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c13"><div class="ch-head"><span class="chno">13</span><h4>루틴 관리와 채널 알고리즘 작업</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=6438" target="_blank" rel="noopener">▶ 영상으로 보기 · 1:47:18</a>
+<a class="watch seek" data-t="6438" href="https://youtu.be/TcCH5NO8F7Y?t=6438">▶ 여기서 재생 · 1:47:18</a>
 <ul class="summary"><li>등록된 루틴은 설정 → 루틴에서 확인하고, 편집 화면에서 어떤 프롬프트로 도는지 볼 수 있습니다. 무료 플랜은 켜 둔 루틴이 3개가 되도록 관리합니다.</li><li>루틴과 모델 연결은 Google 프로필별로 따로 관리되므로, 프로필마다 다른 YouTube 채널에 로그인해 각각 관리시킬 수 있습니다.</li><li>조회수가 떨어졌다면 알고리즘이 채널 정체성을 잊은 것일 수 있습니다. 목표 분야 채널을 찾아 구독·시청·좋아요하는 &#x27;알고리즘 작업&#x27;을 루틴으로 돌려 홈 피드가 해당 주제로 채워지게 합니다(강사 기준 70~80%).</li><li>키워드는 채널의 타깃 시청자가 보는 분야로 바꿔 씁니다. 두 분야(예: K-뷰티 + AI)를 결합하면 틈새 오디언스를 잡을 수 있습니다.</li><li>사이드바 아래 점으로 Google 계정을 전환하고, 프로필 우클릭으로 아이콘을 바꾸며, 탭 우클릭 → 작업 고정으로 자주 쓰는 탭을 고정할 수 있습니다.</li></ul>
 <div class="terms"><span class="term"><b>알고리즘 작업</b> · 목표 분야 채널·영상에 반응해 내 계정의 추천 정체성을 쌓는 작업</span><span class="term"><b>채널 정체성</b> · 알고리즘이 인식하는 채널의 주제 성격</span><span class="term"><b>프로필별 루틴</b> · Google 프로필마다 루틴·모델 연결이 별도</span><span class="term"><b>작업 고정</b> · 탭 우클릭으로 상단에 고정</span></div>
 <div class="steps"><h5>🛠 따라하기</h5><ol>
@@ -213,7 +221,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“유튜브 알고리즘이 내 채널에 대한 정체성을 잊어버린 거예요. 그래서 영상을 올려도 이 사람이 어떤 영상 올리던 사람인지 잘 모르는 거죠.”</blockquote><blockquote>“케이뷰티 전문가도 많고 AI 전문가도 많지만, 양쪽에 다 전문가인 분들은 많지 않잖아요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c14"><div class="ch-head"><span class="chno">14</span><h4>블로그 자동화와 AEO·GEO 전략</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=7319" target="_blank" rel="noopener">▶ 영상으로 보기 · 2:01:59</a>
+<a class="watch seek" data-t="7319" href="https://youtu.be/TcCH5NO8F7Y?t=7319">▶ 여기서 재생 · 2:01:59</a>
 <ul class="summary"><li>Ask Aside 창에서 이전 채팅을 다시 불러올 수 있고, 루틴이 실행한 결과(톱뉴스 쇼츠, 블로그 배포 점검 등)도 확인할 수 있습니다.</li><li>블로그는 브랜딩에 필수입니다. 강사는 네이버 블로그와 inblog를 쓰며, 대행 중인 브랜드 블로그에 하루 2편씩 썸네일까지 자동으로 포스팅하고 인덱싱도 매일 점검합니다.</li><li>AEO·GEO 시대에는 텍스트 정보를 많이 배포해야 하고, 비용이 들지 않는 블로그가 가장 좋습니다. 네이버 블로그는 하루에 너무 많이 올리면 노출이 떨어질 수 있습니다.</li><li>지식화 결과는 MD 파일로 만들어졌고, 다운로드가 안 되면 &#x27;다운로드 받게 해 줘&#x27;라고 요청하면 됩니다.</li><li>새 블로그는 카테고리·꾸미기를 에이전트에게 맡기거나, 내 YouTube 채널 주소를 주고 그에 맞는 카테고리와 블로그 세팅을 요청합니다. 다음 주에는 네이버 블로그 글쓰기 스킬로 포스팅까지 자동화할 예정입니다.</li></ul>
 <div class="terms"><span class="term"><b>AEO / GEO</b> · AI 답변 엔진·생성형 검색에 인용되도록 최적화하는 전략</span><span class="term"><b>inblog</b> · 강사가 쓰는 블로그 플랫폼</span><span class="term"><b>인덱싱</b> · 검색엔진이 글을 수집·색인했는지 여부</span><span class="term"><b>MD(마크다운) 파일</b> · 에이전트가 정리 결과를 저장하는 텍스트 문서 형식</span></div>
 <div class="steps"><h5>🛠 따라하기</h5><ol>
@@ -224,7 +232,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“AEO·GEO 시대에는 텍스트로 된 정보를 많이 뿌려야 되거든요. 텍스트 중에서 돈 안 드는 건 블로그가 최고잖아요.”</blockquote><blockquote>“시도하고 싶은 것들 다 한번 해 보세요. 성공담도 알려 주시고, 막히는 게 있으면 메모해 두셨다가 물어봐 주세요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c15"><div class="ch-head"><span class="chno">15</span><h4>Node.js 설치 확인 (node -v)</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=7872" target="_blank" rel="noopener">▶ 영상으로 보기 · 2:11:12</a>
+<a class="watch seek" data-t="7872" href="https://youtu.be/TcCH5NO8F7Y?t=7872">▶ 여기서 재생 · 2:11:12</a>
 <ul class="summary"><li>다음 주 멀티 에이전트 실습 전에 Node.js 설치가 필요합니다.</li><li>설치 확인: Mac은 터미널, Windows는 PowerShell(검색창에 &#x27;pow&#x27; 입력)에서 node -v를 입력합니다. node와 -v 사이는 한 칸 띄웁니다.</li><li>버전 숫자가 나오면 설치된 것입니다. 수강생 PC에는 v24가 설치되어 있었고, 이 정도면 충분히 최근 버전입니다.</li><li>설치되어 있지 않다면 강사가 채팅으로 공유한 사이트에서 LTS 버전(현재 최고 v26)과 Windows 설치 프로그램을 받아 실행합니다.</li></ul>
 <div class="terms"><span class="term"><b>Node.js</b> · CLI 에이전트·스킬 설치에 필요한 실행 환경</span><span class="term"><b>LTS</b> · 장기 지원 버전. 설치 시 LTS 선택 권장</span><span class="term"><b>PowerShell</b> · Windows의 터미널 프로그램</span><span class="term"><b>node -v</b> · 설치된 Node.js 버전 확인 명령</span></div>
 <div class="steps"><h5>🛠 따라하기</h5><ol>
@@ -235,7 +243,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:30px}
 <div class="quotes"><blockquote>“노드 마이너스 v 해서 숫자가 나오면 설치가 된 거예요.”</blockquote></div>
 </article>
 <article class="chapter card" id="c16"><div class="ch-head"><span class="chno">16</span><h4>멀티 에이전트 활용법과 다음 주 예고</h4></div>
-<a class="watch" href="https://youtu.be/TcCH5NO8F7Y?t=8221" target="_blank" rel="noopener">▶ 영상으로 보기 · 2:17:01</a>
+<a class="watch seek" data-t="8221" href="https://youtu.be/TcCH5NO8F7Y?t=8221">▶ 여기서 재생 · 2:17:01</a>
 <img class="shot" loading="lazy" width="1280" height="800" src="img/c16.jpg" alt="멀티 에이전트 활용법과 다음 주 예고 화면">
 <ul class="summary"><li>한 주 동안 Aside를 다양하게 써 보고 성공 사례와 막힌 점을 메모해 오면, 다음 주에 고급 활용과 멀티 에이전트 실습을 진행합니다.</li><li>역할 구분: Aside는 개별 단위 작업에 강하고, 멀티 에이전트는 모델 여럿을 총동원해 사업계획서 경쟁력을 뽑아내는 것처럼 중요한 일에 씁니다.</li><li>Node.js가 필요한 이유: 터미널에서 Codex·Claude Code·Gemini 같은 CLI 도구와 스킬을 내려받아 쓸 때 필요합니다. 창을 나눠 각 CLI를 띄우면 서로 협업시킬 수 있습니다.</li><li>Gemini는 최근 글쓰기가 좋아져, AI가 쓴 티가 나는 문장을 사람이 쓴 것처럼 다듬는 휴머나이즈에 활용할 수 있습니다. 레드팀·블루팀 토론으로 품질을 높입니다.</li><li>논문·사업계획서 같은 문서도 심사위원 3명 역할을 맡겨 초안을 심사시키고 최소 3번 보완하는 &#x27;심사 시뮬레이션&#x27;이 가능합니다. 다음 주에 검토받을 문서와 제출처 규정을 준비해 함께 해 보기로 합니다.</li><li>녹화본은 후처리·편집 후 웹페이지 정리와 함께 전달하고, 다음 주 같은 시간에 이어서 진행합니다.</li></ul>
 <div class="terms"><span class="term"><b>CLI</b> · 명령줄에서 실행하는 프로그램(예: Codex CLI, Claude Code)</span><span class="term"><b>휴머나이즈</b> · AI 특유의 문체를 자연스러운 사람 글처럼 다듬는 작업</span><span class="term"><b>레드팀·블루팀 토론</b> · 비판 측과 방어 측으로 나눠 토론·피드백</span><span class="term"><b>심사 시뮬레이션</b> · 에이전트에게 심사위원 역할을 맡겨 사전 심사</span></div>
@@ -269,6 +277,16 @@ function pick(b){const q=b.closest('.quiz');q.querySelectorAll('.opt').forEach(o
 document.querySelectorAll('.todo input').forEach(c=>{c.checked=localStorage.getItem(c.dataset.k)==='1';c.onchange=()=>localStorage.setItem(c.dataset.k,c.checked?'1':'0')});
 const links=[...document.querySelectorAll('.toc li a')];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});document.querySelectorAll('.chapter').forEach(c=>io.observe(c));
 addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('pg').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+
+var ytp=null, ytReady=false, pending=null, floatOff=false;
+function onYouTubeIframeAPIReady(){var el=document.getElementById('player');ytp=new YT.Player('player',{videoId:el.dataset.vid,host:'https://www.youtube-nocookie.com',playerVars:{rel:0,modestbranding:1,playsinline:1},events:{onReady:function(){ytReady=true;if(pending!==null){seekTo(pending);pending=null}}}})}
+(function(){var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)})();
+function seekTo(t){if(!ytReady){pending=t;return}ytp.seekTo(t,true);ytp.playVideo()}
+document.addEventListener('click',function(e){var a=e.target.closest('a.seek');if(!a)return;e.preventDefault();var t=+a.dataset.t;floatOff=false;document.querySelectorAll('a.seek.playing').forEach(function(x){x.classList.remove('playing')});a.classList.add('playing');seekTo(t);updateFloat()});
+var slot=document.getElementById('ytslot'),wrap=document.getElementById('ytwrap'),slotVisible=true;
+function updateFloat(){var playing=ytReady&&ytp.getPlayerState&&[1,3].indexOf(ytp.getPlayerState())>=0;var want=!slotVisible&&!floatOff&&(playing||document.querySelector('a.seek.playing'));wrap.classList.toggle('float',!!want)}
+new IntersectionObserver(function(es){slotVisible=es[0].isIntersecting;updateFloat()},{threshold:.25}).observe(slot);
+document.getElementById('ytclose').onclick=function(){floatOff=true;wrap.classList.remove('float');if(ytReady)ytp.pauseVideo()};
 </script>
 </body>
 </html>
